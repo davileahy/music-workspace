@@ -1,121 +1,102 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useState } from 'react'
+import { fetchChordLibrary } from './api/chords'
+import { ChordCard } from './components/ChordCard'
+import { ChordDetail } from './components/ChordDetail'
+import { Navbar } from './components/Navbar'
+import type { Chord, ChordLibrary } from './types/chord'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [library, setLibrary] = useState<ChordLibrary | null>(null)
+  const [selectedChord, setSelectedChord] = useState<Chord | null>(null)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    let isCurrent = true
+
+    fetchChordLibrary()
+      .then((data) => {
+        if (isCurrent) {
+          setLibrary(data)
+        }
+      })
+      .catch(() => {
+        if (isCurrent) {
+          setError(
+            'The chord library could not be loaded. Check that the API is running and refresh the page.',
+          )
+        }
+      })
+
+    return () => {
+      isCurrent = false
+    }
+  }, [])
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
+    <div className="min-h-screen bg-beige-100 text-stone-800">
+      <Navbar />
+
+      <main
+        className="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16"
+        id="tools"
+      >
+        <header className="mb-8 max-w-2xl">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-amber-900/70">
+            Tools
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+          <h1 className="text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl">
+            Chord Visualizer
+          </h1>
+          <p className="mt-3 text-base leading-7 text-stone-600 sm:text-lg">
+            Browse guitar chords and see how to play each shape.
+          </p>
+        </header>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        {error ? (
+          <p
+            className="rounded-2xl border border-red-900/10 bg-red-50/80 p-5 text-sm text-red-900"
+            role="alert"
+          >
+            {error}
+          </p>
+        ) : library === null ? (
+          <p
+            className="rounded-2xl border border-white/75 bg-beige-50/75 p-5 text-sm text-stone-600 backdrop-blur-lg"
+            role="status"
+          >
+            Loading chord library…
+          </p>
+        ) : (
+          selectedChord ? (
+            <ChordDetail
+              chord={selectedChord}
+              onBack={() => setSelectedChord(null)}
+              tuning={library.tuning}
+            />
+          ) : (
+            <>
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-2 text-sm text-stone-600">
+                <p>{library.chords.length} guitar chords</p>
+                <p>Standard tuning · {library.tuning.join(' ')}</p>
+              </div>
+              <section
+                aria-label="Chord library"
+                className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+              >
+                {library.chords.map((chord) => (
+                  <ChordCard
+                    chord={chord}
+                    key={chord.name}
+                    onSelect={() => setSelectedChord(chord)}
+                    tuning={library.tuning}
+                  />
+                ))}
+              </section>
+            </>
+          )
+        )}
+      </main>
+    </div>
   )
 }
 

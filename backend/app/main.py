@@ -1,6 +1,9 @@
 from fastapi import FastAPI
 
+from app.chords import router as chords_router
+
 app = FastAPI()
+app.include_router(chords_router)
 
 
 @app.get("/")

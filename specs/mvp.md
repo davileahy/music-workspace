@@ -1,259 +1,66 @@
-# MVP Specification
+# Music Tools Suite MVP Specification
 
 ## Goal
 
-The goal of the MVP is to validate the core vision of **Music Workspace**.
+Validate a standalone suite of easy-to-use, interactive music tools for guitar and acoustic guitar players. The experience must be visually clear and responsive on phones, tablets, and desktop computers.
 
-By the end of the MVP, users should be able to organize, study and play music using a single application, replacing the need to switch between multiple websites, PDFs and note-taking apps.
+## MVP Tools
 
-The MVP prioritizes usability, simplicity and organization over feature quantity.
+### Chord Library and Chord Visualizer
 
----
+- Browse the chord collection.
+- Selecting a chord opens its detail view with an integrated chord visualizer.
+- Show available playable guitar chord shapes as distinct variations.
+- The current initial catalog is C, D, E, F, G, A, B and their minor forms: Cm, Dm, Em, Fm, Gm, Am, Bm.
+- The current backend provides one standard-tuning voicing per chord. Multiple shapes are a planned capability; the catalog and number of shapes are not yet specified.
 
-# Core Experience
+### Scale Visualizer
 
-The MVP should allow users to:
+- Provide a visual tool for exploring scale notes and shapes on a guitar fretboard.
+- Scale catalog, supported positions, and interaction details are not yet specified.
 
-- Browse a small public music library.
-- Search and open songs.
-- View lyrics, chords and chord diagrams.
-- Create and manage a personal music library.
-- Import existing chord sheets.
-- Create playlists.
-- Take personal notes.
-- Practice songs without unnecessary distractions.
+### Key and Chord Explorer
 
----
+- Let users select a key and explore its associated chords.
+- Key catalog, chord relationships, and interaction details are not yet specified.
 
-# Features
+### Capo Visualizer
 
-## Authentication
+- Visually explore the relationship between capo position, chord shape, and sounding chord.
+- Supported capo positions and interaction details are not yet specified.
 
-Users have a personal workspace.
+### Fretboard Note Finder
 
-### Requirements
+- Let users select a note and see its positions on the guitar fretboard.
+- Note selection controls and fretboard range are not yet specified.
 
-- Register an account.
-- Log in.
-- Log out.
+## UX and Accessibility
 
-### Out of Scope
+- Keep each tool focused and make controls easy to understand.
+- Provide clear visual feedback for selections and results.
+- Ensure tool content and controls remain usable on phone, tablet, and desktop layouts.
+- Preserve readable contrast, keyboard access, and visible focus states.
+- Follow the warm beige palette and use Liquid Glass effects sparingly, as specified in `docs/visual-design.md`.
 
-- Social login.
-- Password recovery.
-- Multi-factor authentication.
+## Instrument Scope
 
----
+- MVP behavior is limited to guitar and acoustic guitar.
+- Support for other instruments is future scope.
 
-## Public Library
+## Out of Scope
 
-A small public library demonstrates the application's capabilities.
+- Rhythm practice.
+- Song catalog, personal libraries, accounts, imports, playlists, and notes.
+- Instruments beyond guitar and acoustic guitar.
+- Audio playback or sound capture requirements.
 
-The initial catalog is intended for validation only and does not aim to be comprehensive.
+## Acceptance Criteria
 
-### Requirements
+- Users can browse the initial chord set, select a chord, and view its available shapes in the integrated visualizer.
+- Users can interact with the scale visualizer, key and chord explorer, capo visualizer, and fretboard note finder.
+- Core controls and results work on phone, tablet, and desktop layouts.
+- Keyboard users can reach and operate controls, focus is visible, and content has readable contrast.
 
-- Browse songs.
-- Search by title.
-- Search by artist.
-- Open a song page.
+## Deferred Decisions
 
-### Out of Scope
-
-- Community editing.
-- Ratings.
-- Comments.
-- Song versions.
-- Large music catalog.
-
----
-
-## Music Page
-
-Every song has a dedicated page.
-
-### Required Information
-
-- Title
-- Artist
-- Key
-- Lyrics
-- Chords
-- Chord diagrams
-- Capo
-- Tuning
-
-### Optional
-
-- Tabs
-
-### Out of Scope
-
-- Comments.
-- Version history.
-- Community discussions.
-- Difficulty rating.
-
----
-
-## My Library
-
-Users can maintain their own private music collection.
-
-### Requirements
-
-- Create songs.
-- Edit songs.
-- Delete songs.
-- Organize personal songs.
-- Save imported songs.
-
-All content is private by default.
-
----
-
-## Import
-
-Users can import existing chord sheets into their personal library.
-
-### Requirements
-
-- Import PDF.
-- Import image.
-- Import plain text.
-- Extract text from imported documents.
-- Allow users to review and edit extracted content before saving.
-
-### Out of Scope
-
-- Automatic song generation.
-- AI-assisted formatting.
-- OCR for complex handwritten documents.
-
----
-
-## Notes
-
-Users can create private notes associated with songs.
-
-### Requirements
-
-- Create notes.
-- Edit notes.
-- Delete notes.
-
-### Out of Scope
-
-- Audio notes.
-- Shared notes.
-
----
-
-## Chord Diagrams
-
-The application displays chord diagrams while viewing songs.
-
-### Requirements
-
-- Guitar support.
-- Acoustic guitar support.
-- Display chord diagrams.
-- Browse chord variations.
-
-### Out of Scope
-
-- Piano.
-- Ukulele.
-- Other instruments.
-
----
-
-## Playlists
-
-Users can organize songs into playlists.
-
-### Requirements
-
-- Create playlists.
-- Rename playlists.
-- Delete playlists.
-- Add songs.
-- Remove songs.
-- Reorder songs.
-
----
-
-## Workspace
-
-The workspace provides a distraction-free environment for studying and playing music.
-
-### Requirements
-
-- Clean reading interface.
-- Responsive layout.
-- Playlist navigation.
-- Fullscreen support.
-
-### Out of Scope
-
-- Auto-scroll.
-- Metronome.
-- Tuner.
-
----
-
-## Search
-
-### Requirements
-
-- Search by title.
-- Search by artist.
-- Fast and responsive results.
-
-### Out of Scope
-
-- Filters.
-- Search history.
-- Recommendations.
-
----
-
-# Out of Scope
-
-The following features are intentionally excluded from the MVP:
-
-- Community editing.
-- Reputation system.
-- Public user profiles.
-- Comments.
-- Ratings.
-- Version history.
-- AI-assisted editing.
-- Chord detection through microphone.
-- Scale explorer.
-- Related chords.
-- Piano support.
-- Additional instruments.
-- Mobile application.
-- Recommendation system.
-- Music streaming.
-- Audio recording.
-
----
-
-# Definition of Done
-
-The MVP is considered complete when a user can:
-
-- Create an account.
-- Log in.
-- Browse the public music library.
-- Search and open songs.
-- View chord diagrams.
-- Create and manage a private music library.
-- Import and review personal chord sheets.
-- Create playlists.
-- Take private notes.
-- Practice songs using a clean, distraction-free interface.
-
-At this point, Music Workspace successfully validates its core value proposition as a personal music workspace.
+The scale and key catalogs, chord-shape catalog and count, tuning support, fretboard ranges, and detailed interaction behavior must be specified before implementing those capabilities. Preserve the existing public chord API contract unless a separately approved specification defines a compatible change.

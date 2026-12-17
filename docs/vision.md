@@ -2,124 +2,43 @@
 
 ## Vision
 
-Music Workspace is an open-source platform designed to help musicians organize, study, and play music in one place.
+Music Workspace is an open-source website of interactive music tools. It helps musicians explore music concepts and use visual, approachable tools without unnecessary complexity.
 
-Instead of focusing only on displaying chord sheets, the platform provides a complete workspace where users can manage their personal music library, study chords, practice songs, and use tools that improve their playing experience.
-
-The long-term goal is to become the best place for musicians to keep and interact with their music collection.
-
----
+The product prioritizes clear interactions, useful visual feedback, and responsive use across phones, tablets, and desktop computers. The MVP focuses on guitar and acoustic guitar; support for other instruments may be considered later.
 
 ## Problem
 
-Musicians often rely on multiple disconnected tools to study and play songs.
+Musicians often switch between disconnected websites and references to look up chords, scales, keys, and fretboard notes. Dense interfaces can make simple learning and practice tasks harder than they need to be.
 
-A typical workflow may involve:
+## Product Direction
 
-- Chord websites
-- PDFs
-- Images
-- Notes applications
-- Messaging apps
-- YouTube or streaming services
+Music Workspace brings focused music tools together in one clean interface. Each tool should be easy to understand, quick to use, visually clear, and usable on touch and keyboard devices.
 
-This creates a fragmented experience filled with duplicated content, advertisements, context switching, and poor organization.
+The MVP tools are:
 
----
-
-## Solution
-
-Music Workspace centralizes everything related to studying and playing music into a single application.
-
-The platform combines:
-
-- A public music library
-- A personal music workspace
-- Chord diagrams
-- Music organization
-- Practice tools
-- Community-driven improvements (future)
-
-The application should prioritize simplicity, speed and organization above feature quantity.
-
----
+- Chord library with an integrated chord visualizer.
+- Scale visualizer.
+- Key and chord explorer.
+- Capo visualizer.
+- Fretboard note finder.
 
 ## Target Audience
 
-Music Workspace is built primarily for musicians who want to learn, organize, practice and play songs.
-
-The initial audience includes:
-
-- Guitar players
-- Acoustic guitar players
-
-Future versions may support additional instruments without changing the core experience.
-
----
+The long-term audience is musicians across instruments. The MVP is limited to guitar and acoustic guitar so the initial tools can be built around a clear, shared fretboard model.
 
 ## Product Principles
 
-Every feature should reinforce these principles.
-
-### Organization first
-
-Music should be easy to find, organize and revisit.
-
-### Simplicity over complexity
-
-The interface should remain clean and intuitive.
-
-### Fast by default
-
-Common tasks should require as few interactions as possible.
-
-### User ownership
-
-Users should own and organize their personal workspace.
-
-### Open source
-
-The project should remain transparent, community-driven and extensible.
-
----
-
-## Goals
-
-The project aims to:
-
-- Provide a modern music workspace.
-- Offer an excellent user experience.
-- Centralize music-related tools.
-- Reduce dependence on multiple websites.
-- Enable community contributions in the future.
-- Serve as a high-quality open-source project.
-
----
+- **Clarity:** make controls and results easy to understand.
+- **Simplicity:** keep each tool focused on its primary task.
+- **Interactivity:** provide direct controls and immediate, useful visual feedback.
+- **Responsive by default:** support phone, tablet, and desktop layouts.
+- **Accessibility:** preserve readable contrast, keyboard access, and clear focus states.
+- **Open source:** keep the project transparent and community-driven.
 
 ## Non-Goals
 
-The project is **not** intended to:
+Music Workspace is not intended to replace a professional DAW or become a music streaming service. Song libraries, accounts, imports, playlists, notes, and community features are not part of the current tools-suite MVP.
 
-- Replace professional DAWs.
-- Become a music streaming service.
-- Prioritize monetization over user experience.
-- Add features that increase complexity without solving real problems.
+## Visual Direction
 
----
-
-## Long-term Vision
-
-Music Workspace should evolve into the primary workspace musicians use before, during and after playing music.
-
-Whether the user is:
-
-- studying a song,
-- importing a chord sheet,
-- creating original music,
-- organizing playlists,
-- taking notes,
-- practicing chords,
-
-everything should happen inside a single application.
-
-The platform should grow incrementally while remaining simple, fast and enjoyable to use.
+Use the existing clean, warm visual direction: beige foundation, restrained Liquid Glass treatment, readable text, and purposeful controls. Visual effects must not reduce clarity or accessibility.
